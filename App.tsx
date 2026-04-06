@@ -171,7 +171,8 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.background,
   },
   header: {
-    height: 64,
+    paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight || 0) : 0,
+    height: 64 + (Platform.OS === 'android' ? (StatusBar.currentHeight || 0) : 0),
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: COLORS.surface,
